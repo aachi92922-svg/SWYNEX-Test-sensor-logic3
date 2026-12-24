@@ -1,0 +1,14 @@
+T01 Pass | Normal input | expected: 11 NORMAL 13 ALERT 0 ERROR; gaps: none | observed: 11 NORMAL 13 ALERT 0 ERROR; gaps: none
+T02 Pass | Missing or empty input (empty value) | expected: ERROR: missing value | observed: ERROR: missing value
+T03 Pass | Constraint violation (value 500) | expected: ERROR: out of range 0-100 | observed: ERROR: out of range 0-100
+T04 Pass | Empty threshold | expected: ERROR: missing threshold | observed: ERROR: missing threshold
+T05 Pass | Empty file (header only) | expected: no samples | observed: no samples
+T06 Pass | Missing sample (09:00 row absent) | expected: 2 NORMAL 0 ALERT 0 ERROR; gaps: 09:00 | observed: 2 NORMAL 0 ALERT 0 ERROR; gaps: 09:00
+T07 Pass | Negative value (-1) | expected: ERROR: out of range 0-100 | observed: ERROR: out of range 0-100
+T08 Pass | Just above range (100.1) | expected: ERROR: out of range 0-100 | observed: ERROR: out of range 0-100
+T09 Pass | Lower boundary (0) | expected: NORMAL | observed: NORMAL
+T10 Pass | Upper boundary (100) | expected: ALERT | observed: ALERT
+T11 Pass | Value equals threshold | expected: NORMAL | observed: NORMAL
+T12 Pass | Threshold out of range (150) | expected: ERROR: out of range 0-100 | observed: ERROR: out of range 0-100
+T13 Pass | Text instead of number | expected: ERROR: value or threshold is not a number | observed: ERROR: value or threshold is not a number
+Passed 13 of 13

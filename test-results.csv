@@ -1,0 +1,14 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,11 NORMAL 13 ALERT 0 ERROR; gaps: none,11 NORMAL 13 ALERT 0 ERROR; gaps: none,Pass,practice-data.csv
+T02,Missing or empty input (empty value),ERROR: missing value,ERROR: missing value,Pass,test-inputs/T02.csv
+T03,Constraint violation (value 500),ERROR: out of range 0-100,ERROR: out of range 0-100,Pass,test-inputs/T03.csv
+T04,Empty threshold,ERROR: missing threshold,ERROR: missing threshold,Pass,test-inputs/T04.csv
+T05,Empty file (header only),no samples,no samples,Pass,test-inputs/T05.csv
+T06,Missing sample (09:00 row absent),2 NORMAL 0 ALERT 0 ERROR; gaps: 09:00,2 NORMAL 0 ALERT 0 ERROR; gaps: 09:00,Pass,test-inputs/T06.csv
+T07,Negative value (-1),ERROR: out of range 0-100,ERROR: out of range 0-100,Pass,test-inputs/T07.csv
+T08,Just above range (100.1),ERROR: out of range 0-100,ERROR: out of range 0-100,Pass,test-inputs/T08.csv
+T09,Lower boundary (0),NORMAL,NORMAL,Pass,test-inputs/T09.csv
+T10,Upper boundary (100),ALERT,ALERT,Pass,test-inputs/T10.csv
+T11,Value equals threshold,NORMAL,NORMAL,Pass,test-inputs/T11.csv
+T12,Threshold out of range (150),ERROR: out of range 0-100,ERROR: out of range 0-100,Pass,test-inputs/T12.csv
+T13,Text instead of number,ERROR: value or threshold is not a number,ERROR: value or threshold is not a number,Pass,test-inputs/T13.csv
